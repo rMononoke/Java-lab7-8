@@ -1,0 +1,21 @@
+./mvnw spring-boot:run -Dspring-boot.run.profiles=practice7 - запуск лабы 7 в терминале
+
+http://127.0.0.1:8080/items - показать
+
+http://127.0.0.1:8080/h2-console - показать
+
+jdbc:h2:mem:testdb
+
+SELECT id, student_name, subject, grade FROM grades; - выполнить в h2-console
+
+
+./mvnw spring-boot:run - запуск лабы 8
+
+http://127.0.0.1:8080/items - показать
+
+admin@test.com - admin123 - лоигн и пароль админа
+
+http://127.0.0.1:8080/items/delete/1
+
+http://127.0.0.1:8080/register - показать
+

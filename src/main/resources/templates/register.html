@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Регистрация · Учебный журнал</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+<main class="panel auth-card">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">✓</span> Учебный журнал</div>
+    <h1>Регистрация</h1>
+    <p class="error" th:if="${registrationError}" th:text="${registrationError}" role="alert"></p>
+    <form class="auth-form" th:action="@{/register}" th:object="${user}" method="post">
+        <label>Email <input type="email" th:field="*{email}" autocomplete="username" maxlength="255" required></label>
+        <label>Пароль <input type="password" th:field="*{password}" autocomplete="new-password" minlength="6" required></label>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+    <p class="auth-footer"><a th:href="@{/login}">Вернуться ко входу</a></p>
+</main>
+</body>
+</html>

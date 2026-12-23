@@ -1,0 +1,78 @@
+:root {
+    color-scheme: light;
+    font: 16px/1.5 system-ui, sans-serif;
+    color: #172d28;
+    background: #f3f6f1;
+    --green: #165b4c;
+    --dark-green: #103f35;
+    --border: #d7e2da;
+    --muted: #526761;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--green); text-underline-offset: .2em; }
+a:hover { color: var(--dark-green); }
+button, input { font: inherit; }
+button {
+    border: 1px solid transparent;
+    border-radius: .55rem;
+    padding: .6rem 1rem;
+    background: var(--green);
+    color: white;
+    font-weight: 650;
+    cursor: pointer;
+}
+button:hover { background: var(--dark-green); }
+:focus-visible { outline: 2px solid #197c6c; outline-offset: 3px; }
+.topbar { background: #fff; border-bottom: 1px solid var(--border); }
+.shell { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+.topbar-inner { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: inline-flex; gap: .7rem; align-items: center; color: var(--dark-green); font-weight: 750; text-decoration: none; }
+.brand-icon { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: .55rem; background: var(--green); color: white; }
+.account, .row-actions, .form-actions { display: flex; align-items: center; gap: .85rem; }
+.account-email, .muted, .empty { color: var(--muted); }
+.secondary { background: white; border-color: var(--border); color: var(--green); }
+.secondary:hover { background: #e6f0eb; }
+main.shell { padding-block: 2.5rem 4rem; }
+h1 { margin: 0 0 1.5rem; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.15; letter-spacing: -.045em; }
+h2 { margin: 0; font-size: 1.18rem; }
+.panel { background: white; border: 1px solid var(--border); border-radius: .85rem; box-shadow: 0 8px 24px #172d2808; }
+.editor { padding: 1.35rem; margin-bottom: 1.4rem; }
+.grade-form { display: grid; grid-template-columns: 2fr 2fr 1fr auto; gap: 1rem; align-items: start; margin-top: 1rem; }
+label { display: flex; flex-direction: column; gap: .35rem; font-size: .9rem; font-weight: 650; }
+input { width: 100%; min-width: 0; padding: .55rem .65rem; border: 1px solid #aebfb5; border-radius: .45rem; color: inherit; background: #fff; font-weight: 400; }
+.form-actions { padding-top: 1.7rem; flex-wrap: wrap; }
+.cancel { font-size: .9rem; }
+.panel-heading { display: flex; align-items: center; gap: .6rem; padding: 1.15rem 1.35rem; }
+.record-count { padding: .04rem .55rem; border-radius: 2rem; background: #e6efea; font-size: .85rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .8rem 1rem; border-top: 1px solid var(--border); }
+th:first-child, td:first-child { padding-left: 1.35rem; }
+th { background: #f0f5f1; font-size: .83rem; color: #334e45; }
+.student, .mark { font-weight: 700; }
+.mark { display: inline-grid; min-width: 1.9rem; min-height: 1.9rem; place-items: center; border-radius: .5rem; color: #43344d; background: #eee8f2; }
+.mark[data-grade="5"] { background: #dceee0; color: #17513a; }
+.mark[data-grade="4"] { background: #dceef4; color: #174e65; }
+.mark[data-grade="3"] { background: #f7ebd0; color: #674805; }
+.mark[data-grade="2"] { background: #f7e5df; color: #842f2a; }
+.row-actions { font-size: .875rem; white-space: nowrap; }
+.delete { background: transparent; color: #952f2b; padding: .3rem .5rem; font-size: .875rem; }
+.delete:hover { background: #f9eae8; }
+.empty { margin: 0; padding: 1.1rem 1.35rem; border-top: 1px solid var(--border); }
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: 1.25rem; }
+.auth-card { width: min(100%, 410px); padding: 1.8rem; }
+.auth-card h1 { margin: 1.35rem 0 1.25rem; font-size: 2rem; }
+.auth-form { display: grid; gap: 1rem; }
+.auth-footer { margin-bottom: 0; text-align: center; }
+.error { color: #952f2b; }
+.error:empty { display: none; }
+.notice { color: var(--green); }
+@media (max-width: 750px) {
+    .grade-form { grid-template-columns: 1fr 1fr; }
+    .account-email { display: none; }
+}
+@media (max-width: 470px) {
+    .grade-form { grid-template-columns: 1fr; }
+    .form-actions { padding-top: 0; }
+}

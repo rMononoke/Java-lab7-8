@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Журнал оценок</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="shell topbar-inner">
+        <a class="brand" th:href="@{/items}"><span class="brand-icon" aria-hidden="true">✓</span> Учебный журнал</a>
+        <div class="account" th:unless="${practice7}">
+            <span class="account-email" sec:authentication="name"></span>
+            <form th:action="@{/logout}" method="post"><button class="secondary" type="submit">Выйти</button></form>
+        </div>
+    </div>
+</header>
+<main class="shell">
+    <h1>Журнал оценок</h1>
+    <th:block th:if="${practice7}">
+        <section th:replace="~{::gradeForm}"></section>
+    </th:block>
+    <th:block th:unless="${practice7}">
+        <th:block sec:authorize="hasRole('ADMIN')">
+            <section th:replace="~{::gradeForm}"></section>
+        </th:block>
+    </th:block>
+    <section class="panel records">
+        <div class="panel-heading"><h2>Все оценки</h2><span class="record-count" th:text="${#lists.size(items)}"></span></div>
+        <p class="empty" th:if="${#lists.isEmpty(items)}">Оценок пока нет.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(items)}">
+            <table aria-label="Оценки студентов">
+                <thead><tr>
+                    <th scope="col">№</th><th scope="col">Студент</th><th scope="col">Предмет</th><th scope="col">Оценка</th>
+                    <th scope="col" th:if="${practice7}">Действия</th>
+                    <th:block th:unless="${practice7}"><th scope="col" sec:authorize="hasRole('ADMIN')">Действия</th></th:block>
+                </tr></thead>
+                <tbody>
+                    <tr th:each="i : ${items}">
+                        <td class="muted" th:text="${i.id}"></td>
+                        <td class="student" th:text="${i.studentName}"></td>
+                        <td th:text="${i.subject}"></td>
+                        <td><span class="mark" th:attr="data-grade=${i.grade}" th:text="${i.grade}"></span></td>
+                        <th:block th:if="${practice7}"><td th:replace="~{::gradeActions}"></td></th:block>
+                        <th:block th:unless="${practice7}">
+                            <th:block sec:authorize="hasRole('ADMIN')"><td th:replace="~{::gradeActions}"></td></th:block>
+                        </th:block>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<th:block th:remove="all">
+    <section class="panel editor" th:fragment="gradeForm">
+        <h2 th:text="${item.id == null ? 'Новая оценка' : 'Редактирование оценки'}"></h2>
+        <form class="grade-form" th:action="@{/items/save}" th:object="${item}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <p class="error" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></p>
+            <label>Студент
+                <input type="text" th:field="*{studentName}" maxlength="255" required>
+                <span class="error" th:errors="*{studentName}"></span>
+            </label>
+            <label>Предмет
+                <input type="text" th:field="*{subject}" maxlength="255" required>
+                <span class="error" th:errors="*{subject}"></span>
+            </label>
+            <label>Оценка
+                <input type="number" th:field="*{grade}" min="2" max="5" required>
+                <span class="error" th:errors="*{grade}"></span>
+            </label>
+            <div class="form-actions">
+                <button type="submit" th:text="${item.id == null ? 'Добавить' : 'Сохранить'}"></button>
+                <a class="cancel" th:if="${item.id != null}" th:href="@{/items}">Отмена</a>
+            </div>
+        </form>
+    </section>
+    <table><tbody><tr>
+        <td th:fragment="gradeActions">
+            <div class="row-actions">
+                <a th:href="@{/items/edit/{id}(id=${i.id})}">Редактировать</a>
+                <form th:action="@{/items/delete/{id}(id=${i.id})}" method="post"
+                      onsubmit="return confirm('Удалить эту оценку?')">
+                    <button class="delete" type="submit">Удалить</button>
+                </form>
+            </div>
+        </td>
+    </tr></tbody></table>
+</th:block>
+</body>
+</html>
